@@ -9,7 +9,7 @@ require "net/http"
 # (~/.motionmaxxing/download-key). A key that works gets a redirect to a short-lived link to the private release, and
 # Homebrew drops the key on that redirect.
 class MotionmaxxingDownloadStrategy < CurlDownloadStrategy
-  SITE = "motionmaxxing.thatdevguy.in"
+  SITE = "motionmallow.com"
   LINE = "curl -fsSL https://#{SITE}/install | bash -s YOUR-CODE".freeze
 
   def self.key
@@ -24,7 +24,7 @@ class MotionmaxxingDownloadStrategy < CurlDownloadStrategy
 
   def fetch(timeout: nil)
     key = self.class.key
-    stop!("motionmaxxing needs your invite code to download. Install it with the line from your invite email:\n  #{LINE}") if key.empty?
+    stop!("Motionmallow needs your invite code to download. Install it with the line from your invite email:\n  #{LINE}") if key.empty?
     # asked first, so a code that doesn't work gets a plain answer instead of curl's
     status = begin
       uri = URI(url)
@@ -55,11 +55,11 @@ end
 
 class Motionmaxxing < Formula
   desc "Raw talking-head take in, finished short-form video out, on your own Claude plan"
-  homepage "https://github.com/subh05sus/motionmaxxing-releases"
-  url "https://motionmaxxing.thatdevguy.in/api/download/0.0.0/motionmaxxing-0.0.0-macos-arm64.tar.gz",
+  homepage "https://github.com/subh05sus/motionmallow-releases"
+  url "https://motionmallow.com/api/download/1.25.2/motionmaxxing-1.25.2-macos-arm64.tar.gz",
       using: MotionmaxxingDownloadStrategy
-  version "0.0.0" # said, not read from the url: brew takes the 64 of arm64 for the version
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  version "1.25.2" # said, not read from the url: brew takes the 64 of arm64 for the version
+  sha256 "68240107819b16e05ab9e784d3ea6352a1efcdac2363bbda7e770e5b645faf70"
   license :cannot_represent
 
   depends_on arch: :arm64
@@ -87,11 +87,11 @@ class Motionmaxxing < Formula
     <<~EOS
       Sign in to Claude once (a Claude plan with Claude Code; never an API key):
         mm login
-      That also puts motionmaxxing.app in ~/Applications, if it is not there yet: the studio in its
+      That also puts Motionmallow.app in ~/Applications, if it is not there yet: the studio in its
       own window, for Spotlight and the Dock. Open it, or from a terminal:
         mm
       Its setup page installs the editing tools the first time (3.3 GB).
-      The studio asks you to sign in to your motionmaxxing account; a new account needs an invitation code.
+      The studio asks you to sign in to your Motionmallow account; a new account needs an invitation code.
     EOS
   end
 
