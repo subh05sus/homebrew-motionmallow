@@ -56,10 +56,10 @@ end
 class Motionmallow < Formula
   desc "Raw talking-head take in, finished short-form video out, on your own Claude plan"
   homepage "https://github.com/subh05sus/motionmallow-releases"
-  url "https://motionmallow.com/api/download/1.31.1/motionmaxxing-1.31.1-macos-arm64.tar.gz",
+  url "https://motionmallow.com/api/download/1.32.0/motionmaxxing-1.32.0-macos-arm64.tar.gz",
       using: MotionmallowDownloadStrategy
-  version "1.31.1" # said, not read from the url: brew takes the 64 of arm64 for the version
-  sha256 "677592e79edb6073fecadf7693fab976a68d9c62dc3f30372e941c7941e2580b"
+  version "1.32.0" # said, not read from the url: brew takes the 64 of arm64 for the version
+  sha256 "c8b9bee82e49ecdab75a2ab0eb422098ffc36337d80af5cb3ac9fab7eacf6162"
   license :cannot_represent
 
   depends_on arch: :arm64
